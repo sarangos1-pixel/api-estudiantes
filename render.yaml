@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: api-estudiantes
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false   # cadena de conexión de Neon
+      - key: ADMIN_EMAIL
+        sync: false   # correo del administrador de prueba
+      - key: ADMIN_PASSWORD
+        sync: false   # contraseña del administrador de prueba
